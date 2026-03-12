@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề Thi Trắc Nghiệm – Tin Học Ứng Dụng Trong Y Học</title>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  /* ── RESET & BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #0f2040;
+    --blue:    #1a4a8a;
+    --cyan:    #0ea5e9;
+    --teal:    #0d9488;
+    --green:   #16a34a;
+    --red:     #dc2626;
+    --amber:   #d97706;
+    --white:   #ffffff;
+    --gray-50: #f8fafc;
+    --gray-100:#f1f5f9;
+    --gray-200:#e2e8f0;
+    --gray-400:#94a3b8;
+    --gray-600:#475569;
+    --gray-800:#1e293b;
+    --shadow:  0 4px 24px rgba(15,32,64,.13);
+    --radius:  14px;
+    --timer-ok:   #0ea5e9;
+    --timer-warn: #d97706;
+    --timer-crit: #dc2626;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Be Vietnam Pro', sans-serif;
+    background: var(--navy);
+    color: var(--gray-800);
+    min-height: 100vh;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(26,74,138,.55) 0%, transparent 70%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.02'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ════════════════════════════════
+     SCREEN: INFO (trang đầu)
+  ════════════════════════════════ */
+  #screen-info {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .info-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 3rem 3.5rem;
+    max-width: 560px;
+    width: 100%;
+    box-shadow: 0 32px 80px rgba(0,0,0,.3);
+    position: relative;
+    overflow: hidden;
+  }
+  .info-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--cyan), var(--teal), var(--blue));
+  }
+
+  .school-badge {
+    display: flex;
+    align-items: center;
+    gap: .6rem;
+    margin-bottom: 2rem;
+  }
+  .school-badge .dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    box-shadow: 0 0 0 3px rgba(14,165,233,.2);
+  }
+  .school-badge span {
+    font-size: .78rem;
+    font-weight: 600;
+    color: var(--blue);
+    letter-spacing: .08em;
+    text-transform: uppercase;
+  }
+
+  .info-card h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--navy);
+    line-height: 1.3;
+    margin-bottom: .6rem;
+  }
+  .info-card .subtitle {
+    font-size: .9rem;
+    color: var(--gray-600);
+    margin-bottom: 2rem;
+    line-height: 1.6;
+  }
+
+  .meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .8rem;
+    margin-bottom: 2.2rem;
+  }
+  .meta-item {
+    background: var(--gray-50);
+    border: 1px solid var(--gray-200);
+    border-radius: 10px;
+    padding: .9rem 1rem;
+  }
+  .meta-item .label { font-size: .72rem; color: var(--gray-400); font-weight: 600; text-transform: uppercase; letter-spacing: .06em; }
+  .meta-item .value { font-size: 1.1rem; font-weight: 700; color: var(--navy); margin-top: .2rem; }
+
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block;
+    font-size: .82rem;
+    font-weight: 700;
+    color: var(--gray-800);
+    margin-bottom: .5rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .form-group label .req { color: var(--red); margin-left: 2px; }
+  .form-group input {
+    width: 100%;
+    padding: .85rem 1.1rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: .95rem;
+    color: var(--gray-800);
+    transition: border-color .2s, box-shadow .2s;
+    outline: none;
+    background: var(--white);
+  }
+  .form-group input:focus {
+    border-color: var(--cyan);
+    box-shadow: 0 0 0 4px rgba(14,165,233,.12);
+  }
+  .form-group input.error { border-color: var(--red); }
+
+  .btn-start {
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(135deg, var(--blue), var(--cyan));
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-family: inherit;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 6px 20px rgba(26,74,138,.35);
+    margin-top: .5rem;
+  }
+  .btn-start:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(26,74,138,.45); }
+  .btn-start:active { transform: translateY(0); }
+
+  /* ════════════════════════════════
+     SCREEN: EXAM
+  ════════════════════════════════ */
+  #screen-exam { display: none; min-height: 100vh; padding-bottom: 6rem; }
+
+  /* ── STICKY HEADER ── */
+  .exam-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(15,32,64,.96);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+    padding: .8rem 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+
+  .student-info-bar {
+    flex: 1;
+    min-width: 0;
+  }
+  .student-info-bar .name {
+    font-size: .95rem;
+    font-weight: 700;
+    color: var(--white);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .student-info-bar .class {
+    font-size: .75rem;
+    color: var(--gray-400);
+  }
+
+  /* Timer */
+  .timer-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .15rem;
+  }
+  .timer-label { font-size: .65rem; color: var(--gray-400); letter-spacing: .08em; text-transform: uppercase; }
+  #timer-display {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 1.55rem;
+    font-weight: 600;
+    color: var(--timer-ok);
+    transition: color .5s;
+    letter-spacing: .05em;
+  }
+  #timer-display.warn  { color: var(--timer-warn); }
+  #timer-display.crit  { color: var(--timer-crit); animation: pulse 1s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.5} }
+
+  /* Progress */
+  .progress-wrap { flex: 1; max-width: 200px; }
+  .progress-label { font-size: .7rem; color: var(--gray-400); margin-bottom: .3rem; text-align: right; }
+  .progress-bar-bg {
+    height: 6px;
+    background: rgba(255,255,255,.1);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--cyan), var(--teal));
+    border-radius: 99px;
+    transition: width .4s ease;
+    width: 0%;
+  }
+
+  /* ── QUESTION AREA ── */
+  .exam-body {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 2rem 1rem;
+  }
+
+  /* Section divider */
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 2.5rem 0 1.5rem;
+  }
+  .section-header .badge {
+    white-space: nowrap;
+    padding: .35rem .9rem;
+    border-radius: 99px;
+    font-size: .72rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+  }
+  .badge-easy  { background: rgba(22,163,74,.15); color: #4ade80; border: 1px solid rgba(22,163,74,.3); }
+  .badge-med   { background: rgba(217,119,6,.15);  color: #fbbf24; border: 1px solid rgba(217,119,6,.3); }
+  .badge-hard  { background: rgba(220,38,38,.15);  color: #f87171; border: 1px solid rgba(220,38,38,.3); }
+  .section-line { flex: 1; height: 1px; background: rgba(255,255,255,.1); }
+
+  /* Question card */
+  .q-card {
+    background: var(--white);
+    border-radius: var(--radius);
+    padding: 1.8rem 2rem;
+    margin-bottom: 1.2rem;
+    box-shadow: var(--shadow);
+    border: 2px solid transparent;
+    transition: border-color .2s;
+    position: relative;
+  }
+  .q-card.answered { border-color: rgba(14,165,233,.3); }
+  .q-card.answered::after {
+    content: '✓';
+    position: absolute;
+    top: 1rem; right: 1rem;
+    width: 22px; height: 22px;
+    background: var(--teal);
+    color: white;
+    border-radius: 50%;
+    font-size: .75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+  }
+
+  .q-number {
+    font-size: .72rem;
+    font-weight: 700;
+    color: var(--cyan);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    margin-bottom: .6rem;
+  }
+  .q-text {
+    font-size: .97rem;
+    font-weight: 600;
+    color: var(--navy);
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
+  .options { display: flex; flex-direction: column; gap: .6rem; }
+  .option-label {
+    display: flex;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: .75rem 1rem;
+    border: 2px solid var(--gray-200);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all .18s;
+    background: var(--gray-50);
+    user-select: none;
+  }
+  .option-label:hover { border-color: var(--cyan); background: rgba(14,165,233,.05); }
+  .option-label input[type=radio] { display: none; }
+  .option-label.selected {
+    border-color: var(--cyan);
+    background: rgba(14,165,233,.08);
+  }
+  .option-label.selected .opt-key {
+    background: var(--cyan);
+    color: var(--white);
+    border-color: var(--cyan);
+  }
+  .opt-key {
+    flex-shrink: 0;
+    width: 28px; height: 28px;
+    border: 2px solid var(--gray-300);
+    border-radius: 6px;
+    font-size: .78rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--gray-600);
+    transition: all .18s;
+    margin-top: .05rem;
+  }
+  .opt-text { font-size: .9rem; color: var(--gray-800); line-height: 1.55; padding-top: .06rem; }
+
+  /* ── BOTTOM NAV ── */
+  .exam-footer {
+    position: fixed;
+    bottom: 0; left: 0; right: 0;
+    background: rgba(15,32,64,.97);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding: 1rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    z-index: 100;
+  }
+  .answered-count {
+    font-size: .82rem;
+    color: var(--gray-400);
+  }
+  .answered-count strong { color: var(--cyan); font-size: 1.1rem; }
+
+  .btn-submit {
+    padding: .8rem 2.2rem;
+    background: linear-gradient(135deg, var(--teal), var(--green));
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: .95rem;
+    font-weight: 700;
+    cursor: pointer;
+    letter-spacing: .04em;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 16px rgba(13,148,136,.4);
+  }
+  .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(13,148,136,.5); }
+  .btn-submit:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+  /* ════════════════════════════════
+     SCREEN: RESULT
+  ════════════════════════════════ */
+  #screen-result {
+    display: none;
+    min-height: 100vh;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .result-card {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 3rem 3.5rem;
+    max-width: 520px;
+    width: 100%;
+    box-shadow: 0 32px 80px rgba(0,0,0,.3);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--teal), var(--cyan), var(--blue));
+  }
+
+  .result-icon { font-size: 4rem; margin-bottom: 1rem; }
+  .result-card h2 { font-size: 1.5rem; font-weight: 800; color: var(--navy); margin-bottom: .3rem; }
+  .result-card .result-name { font-size: 1rem; color: var(--gray-600); margin-bottom: 2rem; }
+
+  .score-ring {
+    width: 140px; height: 140px;
+    margin: 0 auto 2rem;
+    position: relative;
+  }
+  .score-ring svg { transform: rotate(-90deg); }
+  .score-ring .track { fill: none; stroke: var(--gray-200); stroke-width: 10; }
+  .score-ring .fill  { fill: none; stroke-width: 10; stroke-linecap: round; transition: stroke-dashoffset 1.2s ease; }
+  .score-center {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+  .score-num { font-size: 2.4rem; font-weight: 800; color: var(--navy); line-height: 1; }
+  .score-denom { font-size: .85rem; color: var(--gray-400); margin-top: .2rem; }
+
+  .result-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: .8rem;
+    margin-bottom: 2rem;
+  }
+  .stat-box { background: var(--gray-50); border-radius: 10px; padding: .9rem; }
+  .stat-box .sv { font-size: 1.4rem; font-weight: 800; }
+  .stat-box .sl { font-size: .72rem; color: var(--gray-400); font-weight: 600; text-transform: uppercase; margin-top: .1rem; }
+  .stat-correct  .sv { color: var(--green); }
+  .stat-wrong    .sv { color: var(--red); }
+  .stat-unanswered .sv { color: var(--amber); }
+
+  .result-msg {
+    font-size: .9rem;
+    color: var(--gray-600);
+    background: var(--gray-50);
+    border-radius: 10px;
+    padding: 1rem;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .saving-status {
+    font-size: .82rem;
+    color: var(--gray-400);
+    margin-bottom: 1rem;
+    min-height: 1.2rem;
+  }
+  .saving-status.ok   { color: var(--green); }
+  .saving-status.err  { color: var(--red); }
+
+  /* ── OVERLAY (timeout warning) ── */
+  #overlay-timeout {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(15,32,64,.85);
+    backdrop-filter: blur(8px);
+    z-index: 999;
+    align-items: center;
+    justify-content: center;
+  }
+  #overlay-timeout.show { display: flex; }
+  .timeout-box {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    text-align: center;
+    max-width: 380px;
+    animation: popIn .3s cubic-bezier(.34,1.56,.64,1);
+  }
+  @keyframes popIn { from{transform:scale(.8);opacity:0} to{transform:scale(1);opacity:1} }
+  .timeout-box .icon { font-size: 3.5rem; margin-bottom: .8rem; }
+  .timeout-box h3 { font-size: 1.3rem; font-weight: 800; color: var(--navy); margin-bottom: .5rem; }
+  .timeout-box p  { font-size: .9rem; color: var(--gray-600); margin-bottom: 1.5rem; }
+
+  /* ── Responsive ── */
+  @media(max-width:600px) {
+    .info-card, .result-card { padding: 2rem 1.5rem; }
+    .meta-grid { grid-template-columns: 1fr 1fr; }
+    .exam-header { flex-wrap: wrap; gap: .8rem; }
+    .progress-wrap { display: none; }
+    .q-card { padding: 1.3rem 1.2rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════════════
+     SCREEN 1: NHẬP THÔNG TIN
+══════════════════════════════════════ -->
+<div id="screen-info">
+  <div class="info-card">
+    <div class="school-badge">
+      <div class="dot"></div>
+      <span>Trường Đại học Quang Trung – Khoa Y</span>
+    </div>
+
+    <h1>Đề Thi Trắc Nghiệm<br>Tin Học Ứng Dụng Trong Y Học</h1>
+    <p class="subtitle">Phạm vi: Bài 1 – Bài 6 &nbsp;|&nbsp; Làm bài trực tuyến có đếm ngược thời gian</p>
+
+    <div class="meta-grid">
+      <div class="meta-item"><div class="label">Số câu</div><div class="value">50 câu</div></div>
+      <div class="meta-item"><div class="label">Thời gian</div><div class="value">60 phút</div></div>
+      <div class="meta-item"><div class="label">Thang điểm</div><div class="value">10 điểm</div></div>
+      <div class="meta-item"><div class="label">Điểm/câu</div><div class="value">0.2 đ</div></div>
+    </div>
+
+    <div class="form-group">
+      <label>Họ và tên <span class="req">*</span></label>
+      <input type="text" id="inp-name" placeholder="Nguyễn Văn A" autocomplete="name">
+    </div>
+    <div class="form-group">
+      <label>Lớp <span class="req">*</span></label>
+      <input type="text" id="inp-class" placeholder="CĐ Điều Dưỡng K10A" autocomplete="off">
+    </div>
+
+    <button class="btn-start" onclick="startExam()">🚀 Bắt đầu làm bài</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 2: LÀM BÀI
+══════════════════════════════════════ -->
+<div id="screen-exam">
+  <!-- Sticky header -->
+  <header class="exam-header">
+    <div class="student-info-bar">
+      <div class="name" id="hdr-name">—</div>
+      <div class="class" id="hdr-class">—</div>
+    </div>
+
+    <div class="timer-wrap">
+      <div class="timer-label">⏱ Còn lại</div>
+      <div id="timer-display">60:00</div>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-label"><span id="prog-text">0 / 50</span></div>
+      <div class="progress-bar-bg"><div class="progress-bar-fill" id="prog-bar"></div></div>
+    </div>
+  </header>
+
+  <!-- Questions -->
+  <div class="exam-body" id="exam-body"></div>
+
+  <!-- Fixed footer -->
+  <footer class="exam-footer">
+    <div class="answered-count">Đã trả lời: <strong id="answered-num">0</strong> / 50</div>
+    <button class="btn-submit" id="btn-submit" onclick="confirmSubmit()">📤 Nộp bài</button>
+  </footer>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCREEN 3: KẾT QUẢ
+══════════════════════════════════════ -->
+<div id="screen-result">
+  <div class="result-card">
+    <div class="result-icon" id="res-icon">🎉</div>
+    <h2 id="res-title">Hoàn thành!</h2>
+    <div class="result-name" id="res-name"></div>
+
+    <div class="score-ring">
+      <svg viewBox="0 0 120 120" width="140" height="140">
+        <circle class="track" cx="60" cy="60" r="50"/>
+        <circle class="fill" id="score-arc" cx="60" cy="60" r="50"
+                stroke="#0ea5e9"
+                stroke-dasharray="314"
+                stroke-dashoffset="314"/>
+      </svg>
+      <div class="score-center">
+        <div class="score-num" id="res-score">—</div>
+        <div class="score-denom">/ 10</div>
+      </div>
+    </div>
+
+    <div class="result-stats">
+      <div class="stat-box stat-correct"><div class="sv" id="res-correct">—</div><div class="sl">Đúng</div></div>
+      <div class="stat-box stat-wrong"><div class="sv" id="res-wrong">—</div><div class="sl">Sai</div></div>
+      <div class="stat-box stat-unanswered"><div class="sv" id="res-skip">—</div><div class="sl">Bỏ qua</div></div>
+    </div>
+
+    <div class="result-msg" id="res-msg"></div>
+    <div class="saving-status" id="saving-status">⏳ Đang lưu kết quả...</div>
+  </div>
+</div>
+
+<!-- Overlay hết giờ -->
+<div id="overlay-timeout">
+  <div class="timeout-box">
+    <div class="icon">⏰</div>
+    <h3>Hết thời gian!</h3>
+    <p>60 phút đã kết thúc. Bài thi của bạn sẽ được nộp tự động.</p>
+    <button class="btn-start" onclick="autoSubmit()" style="margin-top:0">Xem kết quả →</button>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════
+     SCRIPT
+══════════════════════════════════════ -->
+<script>
+/* ─── ĐỊA CHỈ WEBAPP APPS SCRIPT ─────────────────────────────────────────
+   Sau khi deploy Apps Script (xem file .gs), dán URL vào đây:
+   Ví dụ: 'https://script.google.com/macros/s/AKfycb.../exec'
+────────────────────────────────────────────────────────────────────────── */
+const APPS_SCRIPT_URL = 'ĐẶT_URL_APPS_SCRIPT_CỦA_BẠN_VÀO_ĐÂY';
+
+/* ─── DỮ LIỆU 50 CÂU HỎI ──────────────────────────────────────────────── */
+const QUESTIONS = [
+  // PHẦN A – DỄ (1–20)
+  { section:'A', q:'Câu 1: Stata là phần mềm được phát triển bởi công ty nào?', opts:['A. IBM','B. StataCorp','C. Microsoft','D. SAS Institute'], ans:1 },
+  { section:'A', q:'Câu 2: Phiên bản Stata được sử dụng trong môn học tại Đại học Quang Trung là:', opts:['A. Stata 14','B. Stata 15','C. Stata 16','D. Stata 17'], ans:3 },
+  { section:'A', q:'Câu 3: Giao diện của Stata gồm bao nhiêu thành phần chính?', opts:['A. 3','B. 4','C. 5','D. 6'], ans:3 },
+  { section:'A', q:'Câu 4: Trong giao diện Stata, nơi người dùng nhập lệnh để thực thi được gọi là:', opts:['A. Results Window','B. Variables Window','C. Command Window','D. Review Window'], ans:2 },
+  { section:'A', q:'Câu 5: Biến giới tính (Nam/Nữ) trong Stata thuộc loại biến nào?', opts:['A. Biến số thực (float)','B. Biến nhị phân (binary)','C. Biến số nguyên (int)','D. Biến số thực (double)'], ans:1 },
+  { section:'A', q:'Câu 6: Loại biến nào dùng để lưu tên bệnh nhân hoặc chẩn đoán bệnh trong Stata?', opts:['A. Biến số nguyên (byte)','B. Biến nhị phân (binary)','C. Biến ký tự (string)','D. Biến số thực (float)'], ans:2 },
+  { section:'A', q:"Câu 7: Lệnh nào dùng để mở tập dữ liệu mẫu 'auto.dta' có sẵn trong Stata?", opts:['A. open auto, clear','B. load auto, clear','C. sysuse auto, clear','D. import auto, clear'], ans:2 },
+  { section:'A', q:'Câu 8: Để xem thông tin tổng quát về các biến trong tập dữ liệu đang mở, ta dùng lệnh:', opts:['A. summarize','B. list','C. describe','D. codebook'], ans:2 },
+  { section:'A', q:'Câu 9: Lệnh nào dùng để nhập dữ liệu từ file Excel vào Stata?', opts:['A. import excel "tenfile.xlsx", sheet("Sheet1") firstrow','B. open excel "tenfile.xlsx", sheet("Sheet1")','C. load excel "tenfile.xlsx", firstrow','D. read excel "tenfile.xlsx", header'], ans:0 },
+  { section:'A', q:'Câu 10: Lệnh nào dùng để lưu dữ liệu đang làm việc thành file .dta trong Stata?', opts:['A. export "dulieu.dta", replace','B. save "dulieu.dta", replace','C. write "dulieu.dta", replace','D. store "dulieu.dta", replace'], ans:1 },
+  { section:'A', q:"Câu 11: Lệnh 'list in 1/10' trong Stata có tác dụng gì?", opts:['A. Xóa 10 quan sát đầu tiên','B. Hiển thị 10 dòng đầu tiên của dữ liệu','C. Lọc dữ liệu giữ lại 10 dòng','D. Sắp xếp 10 dòng đầu tiên'], ans:1 },
+  { section:'A', q:'Câu 12: Để phát hiện số lượng giá trị bị thiếu trong từng biến của tập dữ liệu, ta dùng lệnh:', opts:['A. drop if missing','B. list if missing','C. misstable summarize','D. codebook missing'], ans:2 },
+  { section:'A', q:'Câu 13: Toán tử nào trong Stata dùng để so sánh bằng (kiểm tra điều kiện)?', opts:['A. =','B. ==','C. !=','D. :='], ans:1 },
+  { section:'A', q:'Câu 14: Trong thống kê mô tả, chỉ số nào thể hiện xu hướng trung tâm của dữ liệu?', opts:['A. Độ lệch chuẩn','B. Khoảng tứ phân vị','C. Trung bình (Mean)','D. Phương sai'], ans:2 },
+  { section:'A', q:"Câu 15: Lệnh 'summarize BMI, detail' khác với 'summarize BMI' ở điểm nào?", opts:['A. Hiển thị thêm trung vị, tứ phân vị và phương sai','B. Chỉ hiển thị giá trị min và max','C. Vẽ biểu đồ phân bố BMI','D. Tính khoảng tin cậy 95%'], ans:0 },
+  { section:'A', q:'Câu 16: Lệnh nào trong Stata dùng để vẽ biểu đồ histogram cho biến BMI?', opts:['A. scatter BMI','B. graph box BMI','C. histogram BMI, bin(10) normal','D. graph bar BMI'], ans:2 },
+  { section:'A', q:'Câu 17: Kiểm định nào được dùng khi muốn so sánh trung bình của hai nhóm độc lập?', opts:['A. Kiểm định Chi-bình phương','B. Kiểm định t độc lập (Independent t-test)','C. ANOVA một chiều','D. Kiểm định t ghép cặp (Paired t-test)'], ans:1 },
+  { section:'A', q:'Câu 18: Trong kiểm định giả thuyết, giá trị p < 0.05 có nghĩa là:', opts:['A. Chấp nhận giả thuyết null H₀','B. Bác bỏ giả thuyết null H₀, chấp nhận H₁','C. Không có ý nghĩa thống kê','D. Cần tiếp tục nghiên cứu thêm'], ans:1 },
+  { section:'A', q:"Câu 19: Lệnh nào trong Stata dùng để đổi tên biến 'bmi' thành 'body_mass_index'?", opts:['A. change bmi body_mass_index','B. rename bmi body_mass_index','C. replace bmi body_mass_index','D. relabel bmi body_mass_index'], ans:1 },
+  { section:'A', q:"Câu 20: Trong Stata, lệnh 'tabulate GioiTinh' cho kết quả gì?", opts:['A. Tính trung bình biến GioiTinh','B. Hiển thị tần suất (số lượng) của từng nhóm giới tính','C. Vẽ biểu đồ cột theo giới tính','D. Loại bỏ giá trị bị thiếu của biến GioiTinh'], ans:1 },
+
+  // PHẦN B – KHÁ (21–40)
+  { section:'B', q:'Câu 21: Để lọc dữ liệu giữ lại chỉ những bệnh nhân có BMI > 25, ta dùng lệnh:', opts:['A. drop if bmi > 25','B. filter bmi > 25','C. keep if bmi > 25','D. select bmi > 25'], ans:2 },
+  { section:'B', q:'Câu 22: Để tạo biến mới phân loại BMI (Gầy/Bình thường/Thừa cân), lệnh đầu tiên cần thực hiện là:', opts:['A. replace bmi_category = "Gay" if bmi < 18.5','B. recode bmi (0/18.5=1) (18.5/25=2) (25/max=3)','C. generate bmi_category = .','D. label bmi_category "Phan loai BMI"'], ans:2 },
+  { section:'B', q:"Câu 23: Trong cấu trúc lệnh 'command varlist if condition, options', phần 'if condition' có tác dụng gì?", opts:['A. Chỉ định tên biến cần phân tích','B. Lọc dữ liệu theo điều kiện','C. Thêm tùy chọn mở rộng cho lệnh','D. Đặt tên cho kết quả'], ans:1 },
+  { section:'B', q:'Câu 24: Lệnh nhập dữ liệu từ file CSV vào Stata và xóa dữ liệu cũ là:', opts:['A. import delimited "tenfile.csv", clear','B. load csv "tenfile.csv", replace','C. open "tenfile.csv", clear','D. read delimited "tenfile.csv", new'], ans:0 },
+  { section:'B', q:"Câu 25: Lệnh 'destring Tuoi, replace' trong Stata dùng để làm gì?", opts:['A. Xóa biến Tuoi','B. Chuyển biến Tuoi từ dạng chuỗi (string) sang số','C. Tạo biến Tuoi mới từ biến khác','D. Gán nhãn cho giá trị của biến Tuoi'], ans:1 },
+  { section:'B', q:'Câu 26: Khi nào nên dùng trung vị (Median) thay vì trung bình (Mean)?', opts:['A. Khi dữ liệu có phân phối chuẩn','B. Khi cỡ mẫu lớn','C. Khi dữ liệu bị lệch hoặc có giá trị ngoại lai','D. Khi dữ liệu là biến phân loại'], ans:2 },
+  { section:'B', q:'Câu 27: Với mức tin cậy 95%, giá trị Z(α/2) trong công thức khoảng tin cậy là:', opts:['A. 1.65','B. 1.96','C. 2.33','D. 2.58'], ans:1 },
+  { section:'B', q:'Câu 28: Biểu đồ hộp (Boxplot) trong nghiên cứu y học chủ yếu dùng để:', opts:['A. Hiển thị tỷ lệ phần trăm của các nhóm','B. Thể hiện mối quan hệ giữa hai biến liên tục','C. Hiển thị sự phân bố dữ liệu và phát hiện giá trị ngoại lai','D. So sánh tần suất giữa các nhóm phân loại'], ans:2 },
+  { section:'B', q:"Câu 29: Lệnh 'graph box BMI, over(GioiTinh)' tạo ra biểu đồ gì?", opts:['A. Biểu đồ cột so sánh BMI giữa nam và nữ','B. Biểu đồ hộp so sánh phân bố BMI theo giới tính','C. Biểu đồ phân tán giữa BMI và giới tính','D. Biểu đồ tròn thể hiện tỷ lệ BMI theo giới tính'], ans:1 },
+  { section:'B', q:'Câu 30: Kiểm định t ghép cặp (Paired t-test) được áp dụng khi nào?', opts:['A. So sánh trung bình của hai nhóm bệnh nhân độc lập','B. So sánh trung bình của cùng một nhóm trước và sau can thiệp','C. So sánh trung bình của nhiều hơn hai nhóm','D. So sánh tỷ lệ giữa hai nhóm'], ans:1 },
+  { section:'B', q:"Câu 31: Lệnh 'ttest HuyetAp, by(GioiTinh)' trong Stata thực hiện kiểm định gì?", opts:['A. Kiểm định t ghép cặp giữa hai biến','B. Kiểm định t độc lập so sánh huyết áp giữa hai nhóm giới tính','C. Kiểm định ANOVA cho biến huyết áp','D. Kiểm định Chi-bình phương giữa huyết áp và giới tính'], ans:1 },
+  { section:'B', q:'Câu 32: ANOVA (Analysis of Variance) được sử dụng khi nào?', opts:['A. So sánh tỷ lệ giữa hai nhóm phân loại','B. So sánh trung bình của hai nhóm độc lập','C. So sánh trung bình của nhiều hơn hai nhóm','D. Kiểm tra mối tương quan giữa hai biến liên tục'], ans:2 },
+  { section:'B', q:"Câu 33: Lệnh 'oneway HuyetAp BMI_Nhom' trong Stata thực hiện kiểm định:", opts:['A. Hồi quy tuyến tính đơn','B. Kiểm định t độc lập','C. ANOVA một chiều','D. Kiểm định Chi-bình phương'], ans:2 },
+  { section:'B', q:'Câu 34: Kiểm định Chi-bình phương (Chi-square test) được áp dụng để:', opts:['A. So sánh trung bình giữa nhiều nhóm','B. Kiểm tra mối liên quan giữa hai biến phân loại','C. So sánh phương sai giữa hai nhóm','D. Dự đoán khả năng mắc bệnh'], ans:1 },
+  { section:'B', q:'Câu 35: Để kiểm tra mối liên quan giữa hút thuốc và bệnh phổi bằng Chi-square trong Stata, lệnh đúng là:', opts:['A. ttest HutThuoc BenhPhoi','B. oneway BenhPhoi HutThuoc','C. tabulate HutThuoc BenhPhoi, chi2','D. regress BenhPhoi HutThuoc'], ans:2 },
+  { section:'B', q:"Câu 36: Khi một số ô trong bảng tần số có tần số kỳ vọng < 5, thay vì Chi-square ta nên dùng:", opts:["A. Kiểm định t độc lập","B. Fisher's Exact Test","C. ANOVA một chiều","D. Kiểm định t ghép cặp"], ans:1 },
+  { section:'B', q:'Câu 37: Sai lầm loại I (Type I Error) trong kiểm định giả thuyết là:', opts:['A. Không bác bỏ H₀ khi H₀ sai','B. Bác bỏ H₀ khi H₀ đúng (chấp nhận sai khác khi không có)','C. Chấp nhận H₁ khi H₁ sai','D. Không chọn được phép kiểm định phù hợp'], ans:1 },
+  { section:'B', q:"Câu 38: Lệnh 'bysort GioiTinh: summarize BMI' có tác dụng gì?", opts:['A. Lọc dữ liệu theo giới tính','B. Tính thống kê mô tả BMI riêng cho từng nhóm giới tính','C. So sánh trung bình BMI giữa hai giới bằng kiểm định t','D. Sắp xếp dữ liệu theo giới tính và BMI'], ans:1 },
+  { section:'B', q:"Câu 39: Lệnh 'recode age (0/18=1) (19/60=2) (61/max=3), generate(age_group)' dùng để:", opts:['A. Xóa biến age','B. Tạo biến mới age_group bằng cách gộp nhóm tuổi','C. Đổi tên biến age thành age_group','D. Kiểm tra phân phối của biến age'], ans:1 },
+  { section:'B', q:'Câu 40: Khoảng tứ phân vị (IQR) được tính theo công thức:', opts:['A. IQR = Max - Min','B. IQR = Q3 - Q1','C. IQR = Q2 - Q1','D. IQR = Q3 - Q2'], ans:1 },
+
+  // PHẦN C – KHÓ (41–50)
+  { section:'C', q:"Câu 41: Sau khi chạy 'summarize', lệnh điền giá trị trung bình vào ô bị thiếu của biến Tuoi là:", opts:['A. replace Tuoi = mean if missing(Tuoi)','B. replace Tuoi = r(mean) if missing(Tuoi)','C. fill Tuoi = r(mean) if missing(Tuoi)','D. impute Tuoi = r(mean) if missing(Tuoi)'], ans:1 },
+  { section:'C', q:"Câu 42: Lệnh 'pwmean HuyetAp, over(BMI_Nhom) mcompare(tukey)' sau ANOVA dùng để:", opts:['A. Vẽ biểu đồ so sánh giữa các nhóm BMI','B. Thực hiện kiểm định post-hoc Tukey tìm cặp nhóm có sự khác biệt','C. Tính trung bình huyết áp có trọng số','D. Kiểm tra giả định phương sai đồng nhất'], ans:1 },
+  { section:'C', q:'Câu 43: Khi muốn lưu biểu đồ histogram ra file PNG trong Stata, lệnh đúng là:', opts:['A. save graph "histogram.png", replace','B. export graph "histogram.png", replace','C. graph export "histogram.png", replace','D. graph save "histogram.png", replace'], ans:2 },
+  { section:'C', q:"Câu 44: Trong lệnh 'anova HuyetAp BMI_Nhom GioiTinh BMI_Nhom#GioiTinh', phần 'BMI_Nhom#GioiTinh' có ý nghĩa gì?", opts:['A. So sánh BMI_Nhom với GioiTinh bằng kiểm định t','B. Kiểm tra tương tác (interaction) giữa BMI_Nhom và GioiTinh','C. Tính tỷ lệ giữa BMI_Nhom và GioiTinh','D. Loại bỏ ảnh hưởng của BMI_Nhom khi phân tích GioiTinh'], ans:1 },
+  { section:'C', q:'Câu 45: Nếu 100 bệnh nhân có BMI trung bình = 25, độ lệch chuẩn = 4, khoảng tin cậy 95% của BMI quần thể là:', opts:['A. [24.02 ; 25.98]','B. [24.22 ; 25.78]','C. [23.00 ; 27.00]','D. [17.00 ; 33.00]'], ans:1 },
+  { section:'C', q:'Câu 46: Để kiểm tra giả định phần dư phân phối chuẩn sau hồi quy tuyến tính trong Stata, lệnh nào được dùng?', opts:['A. hettest','B. vif','C. rvfplot và histogram e, normal','D. lroc'], ans:2 },
+  { section:'C', q:"Câu 47: Fisher's Exact Test được ưu tiên thay cho Chi-bình phương khi:", opts:['A. Cỡ mẫu lớn hơn 30','B. Biến phụ thuộc là biến liên tục','C. Số quan sát kỳ vọng trong ít nhất một ô của bảng tần số nhỏ hơn 5','D. Có nhiều hơn hai biến phân loại cần so sánh'], ans:2 },
+  { section:'C', q:"Câu 48: Lệnh 'twoway (scatter HuyetAp BMI) (lfit HuyetAp BMI)' tạo ra biểu đồ gì?", opts:['A. Biểu đồ hộp kép theo hai biến','B. Biểu đồ phân tán giữa HuyetAp và BMI kèm đường hồi quy tuyến tính','C. Histogram của HuyetAp và BMI','D. Biểu đồ cột so sánh HuyetAp và BMI'], ans:1 },
+  { section:'C', q:'Câu 49: Sai lầm loại II (Type II Error) xảy ra trong tình huống nào?', opts:['A. Kết luận thuốc có hiệu quả khi thực tế không có','B. Kết luận không có sự khác biệt giữa hai nhóm, trong khi thực tế có','C. Chọn sai phương pháp kiểm định thống kê','D. Giá trị p nhỏ hơn mức ý nghĩa α = 0.05'], ans:1 },
+  { section:'C', q:'Câu 50: Để chạy ANOVA một chiều rồi kiểm định Tukey post-hoc trong Stata, chuỗi lệnh đúng là:', opts:['A. ttest HuyetAp by(BMI_Nhom) → pwmean HuyetAp, over(BMI_Nhom) mcompare(bonferroni)','B. oneway HuyetAp BMI_Nhom → pwmean HuyetAp, over(BMI_Nhom) mcompare(tukey)','C. anova HuyetAp BMI_Nhom → pairwise HuyetAp, over(BMI_Nhom)','D. oneway HuyetAp BMI_Nhom → posthoc tukey HuyetAp BMI_Nhom'], ans:1 }
+];
+
+/* ─── BIẾN TOÀN CỤC ───────────────────────────────────── */
+let studentName = '', studentClass = '';
+let answers = new Array(50).fill(null);  // index của lựa chọn (0-3), null = chưa trả lời
+let timerInterval = null;
+let timeLeft = 60 * 60; // giây
+let submitted = false;
+
+const SECTION_INFO = {
+  A: { label:'Phần A – Mức độ Dễ (Câu 1–20)', cls:'badge-easy' },
+  B: { label:'Phần B – Mức độ Khá (Câu 21–40)', cls:'badge-med' },
+  C: { label:'Phần C – Mức độ Khó (Câu 41–50)', cls:'badge-hard' }
+};
+const ALPHA = ['A','B','C','D'];
+
+/* ─── KHỞI ĐỘNG ───────────────────────────────────────── */
+function startExam() {
+  const nameEl  = document.getElementById('inp-name');
+  const classEl = document.getElementById('inp-class');
+  studentName  = nameEl.value.trim();
+  studentClass = classEl.value.trim();
+
+  nameEl.classList.remove('error');
+  classEl.classList.remove('error');
+  let ok = true;
+  if (!studentName)  { nameEl.classList.add('error');  nameEl.focus(); ok = false; }
+  if (!studentClass) { classEl.classList.add('error'); if(ok) classEl.focus(); ok = false; }
+  if (!ok) return;
+
+  document.getElementById('hdr-name').textContent  = studentName;
+  document.getElementById('hdr-class').textContent = studentClass;
+
+  buildExam();
+  document.getElementById('screen-info').style.display = 'none';
+  document.getElementById('screen-exam').style.display = 'block';
+  window.scrollTo(0,0);
+  startTimer();
+}
+
+/* ─── XÂY DỰNG GIAO DIỆN ĐỀ THI ─────────────────────── */
+function buildExam() {
+  const body = document.getElementById('exam-body');
+  let lastSection = null;
+
+  QUESTIONS.forEach((q, i) => {
+    // Section header
+    if (q.section !== lastSection) {
+      lastSection = q.section;
+      const info = SECTION_INFO[q.section];
+      body.insertAdjacentHTML('beforeend', `
+        <div class="section-header">
+          <div class="badge ${info.cls}">${info.label}</div>
+          <div class="section-line"></div>
+        </div>`);
+    }
+
+    // Question card
+    const optHTML = q.opts.map((opt, oi) => `
+      <label class="option-label" id="opt-${i}-${oi}" onclick="selectAnswer(${i},${oi})">
+        <input type="radio" name="q${i}" value="${oi}">
+        <span class="opt-key">${ALPHA[oi]}</span>
+        <span class="opt-text">${opt.substring(3)}</span>
+      </label>`).join('');
+
+    body.insertAdjacentHTML('beforeend', `
+      <div class="q-card" id="qcard-${i}">
+        <div class="q-number">Câu ${i+1} / 50</div>
+        <div class="q-text">${q.q.replace(/^Câu \d+: /,'')}</div>
+        <div class="options">${optHTML}</div>
+      </div>`);
+  });
+}
+
+/* ─── CHỌN ĐÁP ÁN ────────────────────────────────────── */
+function selectAnswer(qi, oi) {
+  answers[qi] = oi;
+
+  // Cập nhật UI
+  for (let k=0;k<4;k++) {
+    const el = document.getElementById(`opt-${qi}-${k}`);
+    if (el) el.classList.toggle('selected', k === oi);
+  }
+  document.getElementById(`qcard-${qi}`).classList.add('answered');
+
+  // Cập nhật bộ đếm
+  const done = answers.filter(a => a !== null).length;
+  document.getElementById('answered-num').textContent = done;
+  document.getElementById('prog-text').textContent = `${done} / 50`;
+  document.getElementById('prog-bar').style.width = `${(done/50)*100}%`;
+}
+
+/* ─── TIMER ───────────────────────────────────────────── */
+function startTimer() {
+  updateTimerDisplay();
+  timerInterval = setInterval(() => {
+    timeLeft--;
+    updateTimerDisplay();
+    if (timeLeft <= 0) {
+      clearInterval(timerInterval);
+      showTimeoutOverlay();
+    }
+  }, 1000);
+}
+
+function updateTimerDisplay() {
+  const m = Math.floor(timeLeft / 60);
+  const s = timeLeft % 60;
+  const el = document.getElementById('timer-display');
+  el.textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  el.className = '';
+  if (timeLeft <= 300 && timeLeft > 60) el.classList.add('warn');
+  else if (timeLeft <= 60) el.classList.add('crit');
+}
+
+function showTimeoutOverlay() {
+  if (submitted) return;
+  document.getElementById('overlay-timeout').classList.add('show');
+}
+
+function autoSubmit() {
+  document.getElementById('overlay-timeout').classList.remove('show');
+  submitExam();
+}
+
+/* ─── NỘP BÀI (xác nhận) ─────────────────────────────── */
+function confirmSubmit() {
+  const done = answers.filter(a => a !== null).length;
+  const skip = 50 - done;
+  const msg = skip > 0
+    ? `Bạn còn ${skip} câu chưa trả lời.\nBạn có chắc muốn nộp bài ngay không?`
+    : 'Bạn đã trả lời đủ 50 câu. Xác nhận nộp bài?';
+  if (confirm(msg)) submitExam();
+}
+
+/* ─── XỬ LÝ NỘP BÀI ─────────────────────────────────── */
+function submitExam() {
+  if (submitted) return;
+  submitted = true;
+  clearInterval(timerInterval);
+
+  const timeUsed = 3600 - timeLeft;
+  const mm = Math.floor(timeUsed/60), ss = timeUsed%60;
+  const timeStr = `${String(mm).padStart(2,'0')}:${String(ss).padStart(2,'0')}`;
+
+  // Chấm điểm
+  let correct = 0;
+  QUESTIONS.forEach((q,i) => { if (answers[i] === q.ans) correct++; });
+  const wrong  = answers.filter((a,i) => a !== null && a !== QUESTIONS[i].ans).length;
+  const skip   = answers.filter(a => a === null).length;
+  const score  = +(correct * 0.2).toFixed(1);
+
+  showResult(correct, wrong, skip, score, timeStr);
+  saveResult(correct, wrong, skip, score, timeStr);
+}
+
+/* ─── HIỂN THỊ KẾT QUẢ ───────────────────────────────── */
+function showResult(correct, wrong, skip, score, timeStr) {
+  document.getElementById('screen-exam').style.display  = 'none';
+  const sr = document.getElementById('screen-result');
+  sr.style.display = 'flex';
+
+  document.getElementById('res-name').textContent = `${studentName} – ${studentClass}`;
+  document.getElementById('res-correct').textContent = correct;
+  document.getElementById('res-wrong').textContent   = wrong;
+  document.getElementById('res-skip').textContent    = skip;
+  document.getElementById('res-score').textContent   = score.toFixed(1);
+
+  // Icon + tiêu đề theo điểm
+  const icon  = score>=8?'🏆':score>=6?'🎉':score>=5?'😊':'📚';
+  const title = score>=8?'Xuất sắc!':score>=6?'Hoàn thành tốt!':score>=5?'Đạt yêu cầu!':'Cần ôn tập thêm';
+  document.getElementById('res-icon').textContent  = icon;
+  document.getElementById('res-title').textContent = title;
+
+  const msg = `Thời gian làm bài: ${timeStr} &nbsp;|&nbsp; Đúng: ${correct}/50 câu (${score}/10 điểm).<br>` +
+    (score>=8?'Bạn nắm rất vững kiến thức Stata và thống kê y học!'
+    :score>=6?'Bạn hiểu tốt nội dung môn học. Tiếp tục phát huy nhé!'
+    :score>=5?'Bạn đã đạt yêu cầu. Hãy ôn lại các phần còn yếu.'
+    :'Hãy xem lại giáo trình từ Bài 1–6 để củng cố kiến thức.');
+  document.getElementById('res-msg').innerHTML = msg;
+
+  // Vòng tròn điểm (animate)
+  setTimeout(() => {
+    const arc = document.getElementById('score-arc');
+    const pct = score / 10;
+    const offset = 314 * (1 - pct);
+    arc.style.strokeDashoffset = offset;
+    arc.style.stroke = score>=8?'#16a34a':score>=6?'#0ea5e9':score>=5?'#d97706':'#dc2626';
+  }, 200);
+}
+
+/* ─── LƯU KẾT QUẢ VÀO GOOGLE SHEETS ─────────────────── */
+function saveResult(correct, wrong, skip, score, timeStr) {
+  const statusEl = document.getElementById('saving-status');
+
+  if (!APPS_SCRIPT_URL || APPS_SCRIPT_URL.includes('ĐẶT_URL')) {
+    statusEl.textContent = '⚠️ Chưa cấu hình URL Apps Script – kết quả chưa được lưu lên server.';
+    statusEl.className = 'saving-status err';
+    return;
+  }
+
+  const payload = {
+    name: studentName,
+    class: studentClass,
+    score: score,
+    correct: correct,
+    wrong: wrong,
+    skip: skip,
+    time: timeStr,
+    detail: answers.map((a,i) => a===null?'':ALPHA[a]).join(','),
+    timestamp: new Date().toLocaleString('vi-VN')
+  };
+
+  fetch(APPS_SCRIPT_URL, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload)
+  }).then(() => {
+    statusEl.textContent = '✅ Kết quả đã được lưu thành công!';
+    statusEl.className = 'saving-status ok';
+  }).catch(() => {
+    statusEl.textContent = '❌ Lỗi kết nối – vui lòng báo giảng viên.';
+    statusEl.className = 'saving-status err';
+  });
+}
+</script>
+</body>
+</html>
